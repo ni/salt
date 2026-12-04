@@ -4298,8 +4298,8 @@ class Minion(MinionBase):
             proxy = None
         self.opts['grains'] = salt.loader.grains(self.opts, force_refresh, proxy=proxy)
         if notify:
-            evt = salt.utils.event.get_event('minion', opts=self.opts)
-            evt.fire_event({'complete': True}, tag='/salt/minion/minion_grains_refresh_complete')
+            with salt.utils.event.get_event('minion', opts=self.opts) as event_bus:
+                event_bus.fire_event({'complete': True}, tag='/salt/minion/minion_grains_refresh_complete')
 
     def pillar_schedule_refresh(self, current, new):
         """
