@@ -305,13 +305,11 @@ class SaltEvent:
             return
         if not unclosed:
             return
-        salt.utils.resource_warnings.warn_until_close(
-            f"unclosed {type(self).__name__} {self!r}; call "
-            f"``destroy()`` or use as a context manager",
-            source=self,
-            log=log,
-        )
         try:
+            log.trace(
+                f"unclosed {type(self).__name__} {self!r}; call "
+                f"``destroy()`` or use as a context manager"
+            )
             self.destroy()
         except Exception:  # pylint: disable=broad-except
             # Finalizer must never raise.
